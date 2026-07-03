@@ -37,4 +37,7 @@ environments:
     username: "prod_user"
     password: "prod_pass"
 
-    wego:
+  Vlebazaar:
+    base_url: "https://vlebazaar.in/"
+    username: "Prapul.R"
+    password: "Prapul@123"
