@@ -31,11 +31,24 @@
 #         self.click(self.SIGNIN_BTN)
 
 from pages.base_page import BasePage
-
-class Login(BasePage):
+from time import sleep
+class Login_Page(BasePage):
     Login_Btn = ('xpath','(//a[@title="Login"])[1]')
-    Email_id = ('id','[id="input-email"]')
-    Password = ('id','[id="input-password"]')
-    Login_page = ('xpath','//button[@type="submit"]')
+    Email_id = ('id',"input-email")
+    Password = ('id',"input-password")
+    login_page = ('xpath','//button[@type="submit"]')
 
-def click_
+    def __init__(self,driver):
+        super().__init__(driver)
+
+    def login_vle(self,emailid,password):
+        self.logger.info(f'Attempting to login with the username:{emailid}')
+        self.click(self.Login_Btn)
+        self.click(self.Login_Btn)
+        self.send_keys(self.Email_id,emailid)
+        self.send_keys(self.Password,password)
+        # self.click(self.login_page)
+        sleep(30)
+
+
+

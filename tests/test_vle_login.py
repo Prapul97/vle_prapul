@@ -1,7 +1,11 @@
+from time import sleep
+
 import allure
-from pages.login_page import LoginPage
+import pytest
+from pages.vle_login_page import Login_Page
 from tests.base_test import BaseTest
 from config.environment import Environment
+
 
 
 @allure.feature("Login")
@@ -11,14 +15,18 @@ class Test_Login(BaseTest):
     def test_successful_login(self):
 
         env = Environment("Vlebazaar")
-
         self.driver.get(env.get_base_url())
+        login = Login_Page(self.driver)
+        login.login_vle(env.get_username(),env.get_password())
+        sleep(30)
 
-        login = LoginPage(self.driver)
+        assert "My Account" in self.driver.title
 
-        login.click_login_button()
-        login.enter_email_id(env.get_username())
-        login.enter_pwd_id(env.get_password())
-        login.click_signin_btn()
-
-        assert "Vlebazaar" in self.driver.title
+    # def test_successful_login(self):
+    #     env = Environment("Vlebazaar")
+    #     self.driver.get(env.get_base_url())
+    #
+    #     login = Login_Page(self.driver)
+    #     login.login_vle(env.get_username(), env.get_password())
+    #
+    #     assert self.driver.title == "My Account"
