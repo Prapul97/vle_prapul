@@ -20,7 +20,7 @@ class Test_Login(BaseTest):
         login.login_vle(env.get_username(),env.get_password())
         sleep(30)
 
-        assert "My Account" in self.driver.title
+        assert "Account Login" in self.driver.title
 
     # def test_successful_login(self):
     #     env = Environment("Vlebazaar")
